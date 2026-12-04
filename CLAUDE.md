@@ -127,7 +127,7 @@ python tests/crosscheck.py                             # 원본 대조
 
 ## 남은 작업
 
-1. **GitHub 저장소 + GitHub Pages 배포.** 루트에 `index.html`이 있으므로 Pages 설정에서 main 브랜치 루트로 지정하면 된다.
+1. ~~GitHub 저장소 + GitHub Pages 배포~~ (2026-12-05 완료) 저장소 https://github.com/dubu5/mnu-room · 웹앱 https://dubu5.github.io/mnu-room/ · main 브랜치 루트에서 배포되므로 main에 푸시하면 1분 안팎으로 반영된다.
 2. **README 작성.** 발표를 대신하므로 다음 순서로: 문제와 사용자 → 구현 기능(3~5개, 개발 환경·도구) → AI 활용 과정(실제 프롬프트 예시, 응답 검토와 수정) → 주요 문제 해결 → 결과와 시연(스크린샷/GIF, 검증 결과) → 마무리(달성한 점, 한계, 개선 방향). 완성 화면만 보여주지 말고 어떤 선택과 검증을 했는지 사례로 쓴다. 기존 스크린샷 `tests/now.png`, `tests/dialog.png`, `tests/mobile.png`는 **예전 레이아웃**이라 다시 찍어야 한다.
 3. **AI 협업 기록** (`docs/ai-log.md` 등): 프롬프트, 주요 응답, 적용 결과, 수정 내역을 시간순으로. 위 "개발 중 고친 문제"와 "검증 결과"가 핵심 소재다.
 4. (선택) **자동 갱신.** 웹페이지에서 학교 서버로 직접 요청하는 건 CORS 때문에 불가. 대신 GitHub Actions 예약 실행(주 1회 정도)으로 파이썬 스크립트가 시간표를 받아 `rooms.json`을 갱신·커밋하는 방식이 가능하다.
