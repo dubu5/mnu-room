@@ -92,6 +92,7 @@ h1 { margin: 0; font-size: 21px; }
 .tile.locked { background: #fbfbfa; border-left-color: #c9ced5; }
 .tile .no { font-size: 19px; font-weight: 700; word-break: keep-all; }
 .tile .until { font-size: 14.5px; color: var(--long); font-weight: 600; word-break: keep-all; }
+.tile .until .len { white-space: nowrap; }  /* "2시간 / 50분"처럼 갈라지지 않게 */
 .tile.short .until { color: var(--short); }
 .tile.locked .until { color: var(--muted); }
 .tile .tags { font-size: 13px; color: var(--faint); }

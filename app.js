@@ -180,7 +180,7 @@ function tile(r, day, from) {
   const noMore = r.nextClass === null;
   const locked = r.reasons.length > 0;
   const short = !noMore && r.minutes < SHORT;
-  const until = noMore ? (state.mode === 'now' ? '오늘 남은 수업 없음' : '이후 수업 없음') :`${fmt(r.until)}까지 · ${fmtLen(r.minutes)}`;
+  const until = noMore ? (state.mode === 'now' ? '오늘 남은 수업 없음' : '이후 수업 없음') : `${fmt(r.until)}까지 · <span class="len">${fmtLen(r.minutes)}</span>`;
   const tags = [];
   if (r.room.floor) tags.push(r.room.floor === 'B1' ? '지하' : `${r.room.floor}층`);
   if (locked) tags.push('<span class="lk">잠김 주의</span>');
