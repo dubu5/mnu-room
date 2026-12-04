@@ -1,0 +1,14 @@
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+
+# 엑셀을 열어 둘 때 생기는 잠금 파일
+~$*.xlsx
+
+# 개인 설정
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db

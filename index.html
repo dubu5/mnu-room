@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목포대 빈 강의실 찾기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>목포대 빈 강의실 찾기</h1>
+    <p id="meta" class="meta">시간표 불러오는 중…</p>
+  </div>
+</header>
+
+<main>
+  <!-- 1. 언제: 질문 -->
+  <section class="query" aria-label="조회 조건">
+    <div class="tabs" role="tablist">
+      <button id="modeNow" class="tab active" role="tab" aria-selected="true">지금</button>
+      <button id="modePick" class="tab" role="tab" aria-selected="false">시간 지정</button>
+    </div>
+    <div id="pickRow" class="pick" hidden>
+      <select id="day" aria-label="요일"></select>
+      <select id="start" aria-label="시작 시각"></select>
+      <span>부터</span>
+      <select id="minLen" aria-label="최소 이용 시간"></select>
+    </div>
+  </section>
+
+  <!-- 2. 답 -->
+  <section class="answer" aria-live="polite">
+    <h2 id="headline"></h2>
+    <p id="nowInfo" class="sub"></p>
+    <p id="notice" class="notice" hidden></p>
+  </section>
+
+  <!-- 3. 좁히기 -->
+  <section class="filters" aria-label="필터">
+    <input id="q" type="search" placeholder="강의실 검색 (예: 인문대학 3, 1107)" autocomplete="off" aria-label="강의실 검색">
+    <div id="buildings" class="chips" role="group" aria-label="건물"></div>
+    <div class="lock-row">
+      <label class="check"><input id="hideLock" type="checkbox"> 잠겨 있을 수 있는 방 숨기기</label>
+      <details class="help" id="lockHelp">
+        <summary>"잠김 주의"는 어떻게 정하나요?</summary>
+        <div class="help-body">
+          <p>아래 기준 중 하나라도 해당하는 방은 시간표상 비어 있어도 <b>문이 잠겨 있을 가능성이 높다</b>고 <b>추정</b>해 표시해요.</p>
+          <ul>
+            <li><b>실습실·특수 공간</b> <span id="lhSpecial"></span><br>이름에 실습·실험·연구실·전산실·스튜디오 등이 들어가거나 학군단·부속공장·박물관·체육관에 있는 방 (장비 때문에 평소 잠가 두는 곳이 많음)</li>
+            <li><b>실습 수업 위주</b> <span id="lhPractice"></span><br>이 방을 쓰는 수업의 절반 이상이 실습·실험·실기 과목인 방</li>
+            <li><b>적게 쓰는 방</b> <span id="lhLowUse"></span><br>일주일 수업이 3시간 이하라 일반 강의실로 쓰이지 않을 가능성이 높은 방</li>
+            <li><b>그날 수업이 없는 방</b> <span id="lhNoClass"></span><br>고른 요일에 수업이 하나도 없는 방 (수업이 없는 날 잠겨 있는 강의실을 실제로 확인해 추가한 기준)</li>
+          </ul>
+          <p id="lhTotal" class="muted"></p>
+          <p class="muted">표시된 방은 목록 뒤쪽에 회색 카드로 나오고, 카드를 누르면 사유가 보여요. 다만 표시가 없다고 늘 열려 있는 것은 아니에요.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 4. 건물별 결과 -->
+  <section id="results" aria-label="빈 강의실 목록"></section>
+</main>
+
+<dialog id="roomDialog">
+  <div class="dlg-head">
+    <div>
+      <h2 id="dlgTitle"></h2>
+      <p id="dlgSub" class="sub"></p>
+    </div>
+    <button id="dlgClose" class="close" aria-label="닫기">닫기</button>
+  </div>
+  <p id="dlgHint" class="hint"></p>
+  <div id="dlgGrid" class="grid-wrap"></div>
+</dialog>
+
+<footer>
+  학교 수업시간표로 계산한 결과라 보강·시험·대관은 반영되지 않고, 비어 있다고 나와도 실제로는 사용 중이거나 잠겨 있을 수 있어요.
+</footer>
+
+<script type="module" src="app.js"></script>
+<script>
+  // index.html을 더블클릭해서 열면(file://) 모듈 스크립트가 막혀 app.js가 아예 실행되지 않는다
+  if (location.protocol === 'file:') {
+    document.getElementById('meta').textContent = '파일로 직접 열면 동작하지 않아요.';
+    document.getElementById('headline').textContent = '로컬 서버로 열어 주세요';
+    document.getElementById('nowInfo').textContent = '프로젝트 폴더에서 python -m http.server 실행 후 http://localhost:8000 으로 접속하세요.';
+  }
+</script>
+</body>
+</html>
