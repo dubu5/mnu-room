@@ -31,7 +31,8 @@ scripts/convert.py  엑셀 → rooms.json 변환
 tests/free.test.mjs 빈 시간 계산 단위 테스트 + 실제 데이터 전체 검사
 tests/crosscheck.py 원본 엑셀과 rooms.json 대조 (무작위 강의실 20곳)
 scripts/screenshots.py README용 스크린샷 (시각 고정)
-docs/ai-log.md      AI 협업 기록
+docs/ai-log.md      AI 협업 기록 (핵심 개발·수정 과정, 프롬프트는 예시)
+docs/ai-log-raw.md  AI 협업 기록 전체 (프롬프트·응답·적용·수정, 시간순)
 docs/images/        스크린샷 (before/ = 레이아웃 변경 전)
 ```
 
@@ -87,10 +88,10 @@ python tests/crosscheck.py                             # 원본 대조
 - `창조관 101`(연주홀/영상예술스튜디오), `창조관 104`(서양화1실/전산실)는 표기가 둘이지만 수업 시간이 서로 겹치므로 다른 공간으로 보고 합치지 않았다.
 - 실제 수업이 있는 6,935개 교시(본캠) 전부 "사용 중"으로 판정. 수업 중인 방을 비었다고 안내하는 경우 없음.
 - 무작위 강의실 20곳을 변환 코드와 다른 방법으로 엑셀에서 다시 계산해 대조, 20/20 일치.
-- Playwright로 시각을 고정(화요일 11:10, Asia/Seoul)해 브라우저에서 전 기능 확인. 모바일(390px) 화면 확인. (레이아웃 변경 전 기준)
+- Playwright로 시각을 고정(화요일 11:10, Asia/Seoul)해 브라우저에서 전 기능 확인. 모바일(390px) 화면 확인. (레이아웃 변경 전 기준. 새 레이아웃은 `scripts/screenshots.py`로 같은 방식으로 다시 촬영)
 - 새 레이아웃을 데스크톱 1280px·모바일 375px에서 확인: 지금/시간 지정, 건물 선택, 시간표 팝업, 잠김 도움말, 데이터 로드 실패 안내.
 
-## 핵심 문제 해결·검증 사례 (README "주요 문제 해결"·"검증"은 이것으로 쓴다)
+## 핵심 문제 해결·검증 사례
 
 **문제 발견:** 시간표상 비어 있는 강의실이라도 실제로 가 보면 문이 잠겨 있을 수 있다. 시간표만으로는 "비어 있음"과 "들어갈 수 있음"을 구분할 수 없어서, 빈 방이라고 안내해도 헛걸음할 수 있다.
 
@@ -131,8 +132,8 @@ python tests/crosscheck.py                             # 원본 대조
 ## 남은 작업
 
 1. ~~GitHub 저장소 + GitHub Pages 배포~~ (2026-12-05 완료) 저장소 https://github.com/dubu5/mnu-room · 웹앱 https://dubu5.github.io/mnu-room/ · main 브랜치 루트에서 배포되므로 main에 푸시하면 1분 안팎으로 반영된다.
-2. **README 작성.** 발표를 대신하므로 다음 순서로: 문제와 사용자 → 구현 기능(3~5개, 개발 환경·도구) → AI 활용 과정(실제 프롬프트 예시, 응답 검토와 수정) → 주요 문제 해결 → 결과와 시연(스크린샷/GIF, 검증 결과) → 마무리(달성한 점, 한계, 개선 방향). 완성 화면만 보여주지 말고 어떤 선택과 검증을 했는지 사례로 쓴다. 스크린샷은 `docs/images/`(01 지금, 02 시간 지정, 03 금요일 4호관, 04 310 팝업, 05 잠김 도움말, 06 모바일), 레이아웃 변경 전 화면은 `docs/images/before/`. `python scripts/screenshots.py`로 시각을 고정해 다시 찍을 수 있다(로컬 서버 필요, Playwright + Edge).
-3. ~~AI 협업 기록~~ (2026-12-05 작성 완료) `docs/ai-log.md`. 1~5장은 claude.ai 세션(사용자가 준 기록), 6장부터 Claude Code 세션. 이후 작업도 같은 표 형식(나 / AI / 판단·적용)으로 이어 적는다.
+2. **README 작성.** (작성 완료, 커밋·푸시는 맨 마지막에) 발표를 대신하므로 다음 순서로: 문제와 사용자 → 구현 기능(3~5개, 개발 환경·도구) → AI 활용 과정(실제 프롬프트 예시, 응답 검토와 수정) → 주요 문제 해결 → 결과와 시연(스크린샷/GIF, 검증 결과) → 마무리(달성한 점, 한계, 개선 방향). 완성 화면만 보여주지 말고 어떤 선택과 검증을 했는지 사례로 쓴다. 스크린샷은 `docs/images/`(01 지금, 02 시간 지정, 03 금요일 4호관, 04 310 팝업, 05 잠김 도움말, 06 모바일), 레이아웃 변경 전 화면은 `docs/images/before/`. `python scripts/screenshots.py`로 시각을 고정해 다시 찍을 수 있다(로컬 서버 필요, Playwright + Edge).
+3. ~~AI 협업 기록~~ (2026-12-05 작성 완료) `docs/ai-log.md`. 모든 프롬프트가 아니라 핵심 개발·수정 과정만, 프롬프트는 예시로 싣는다(공고 기준: 프롬프트 예시, 응답 검토와 수정 과정). 문서를 어떻게 쓸지에 대한 지시는 기록에 넣지 않는다.
 4. (선택) **자동 갱신.** 웹페이지에서 학교 서버로 직접 요청하는 건 CORS 때문에 불가. 대신 GitHub Actions 예약 실행(주 1회 정도)으로 파이썬 스크립트가 시간표를 받아 `rooms.json`을 갱신·커밋하는 방식이 가능하다.
    - 조회 페이지는 Nexacro 기반이며 `POST https://mnuhs.mokpo.ac.kr:7775/NMain`으로 데이터를 받는다. 응답은 Nexacro XML 데이터셋(`ds_out`)이고 열은 `HAKGWA_NM`(학과), `GYOGWAMOK_NM`(과목명), `BIGO_GYOSU`(교수), `BIGO_TIME`(강의시간), `BIGO_GANGUISIL`(강의실) 등이다.
    - **요청 본문 형식은 아직 확인하지 않았다.** 브라우저 개발자 도구 Network 탭에서 조회 버튼을 누를 때의 `NMain` 요청 본문을 먼저 캡처해야 한다.
@@ -153,4 +154,4 @@ python tests/crosscheck.py                             # 원본 대조
 7. 탭의 키보드 화살표 이동 등 접근성 보완.
 
 정리:
-8. 프로젝트 `package.json`(`"type": "module"`, Node 경고 제거), `requirements.txt`(pandas, openpyxl).
+8. ~~프로젝트 `package.json`(`"type": "module"`, Node 경고 제거), `requirements.txt`(pandas, openpyxl).~~ (완료)
